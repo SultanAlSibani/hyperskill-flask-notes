@@ -1,0 +1,197 @@
+#------------------ Syntax ------------------
+print("------------------ Syntax ------------------\n")
+#Prints code on console
+print("1. Hello world!")
+#Prints string with quotes
+print("2. I'm doing well Alhamdulilah")
+print('3. His name is "Omar Salim"')
+#Prints in multi-line
+print("""4.
+   The
+   boy
+   goes
+   to
+   the
+   shop""")
+print()
+
+#------------------ Data types ------------------
+print("------------------ Data types ------------------\n")
+#Strings
+print("1. This is a String")
+#int
+print("2.",-2)
+#float
+print("3.",10.6)
+#bool
+did_pass = True
+has_knowledge = False
+print("4.", did_pass)
+#Prints type of data
+print("5.",type("Hello"))
+print("6.",type(4))
+print("7.",type(5.2))
+print("8.",type(has_knowledge))
+print()
+
+#------------------ Variables ------------------
+print("------------------ Variables ------------------\n")
+#Initialising a variable
+boat = "SpeedyBee"
+print("1.", boat)
+boat = "Slowy"
+print("2.", boat)
+#Declares multiple variables
+test_first_name, test_last_name = "Ali", "Khan"
+print("3.", test_first_name, test_last_name)
+#r allows use of characters without escaping
+print(r"4. \ ")
+#Taking input
+test_input = input("Enter a name: ")
+print("5. Greetings,", test_input)
+#Only int input
+print("Enter an int:")
+test_int_input = int(input())
+print("6.", type(test_int_input))
+#Only float input
+print("Enter a float:")
+test_float_input = float(input())
+print("7.", type(test_float_input))
+#Operations
+print("8.", 4 + 2)
+print("9.", 0 - 2)
+print("10.", 23 / 5)
+print("11.", 23 // 4)
+var_001 = 5
+print("12.", var_001 * 3)
+#Modulo
+print("13.", 32 % 7)
+#Power
+print("14.", 3 ** 3)
+print()
+
+#------------------ Comparisons ------------------
+print("------------------ Comparisons ------------------\n")
+var_004 = 5
+var_005 = -10
+var_006 = 4
+
+#Greater than
+print("1.", var_004 > var_005)
+#Less than
+print("2.", var_004 < var_006)
+#Equal to
+print("3.", var_004 == var_005)
+#Not equal to
+print("4.", var_004 != var_005)
+#Greater than or equal to
+print("5.", var_006 >= var_005)
+#Less than or equal to
+print("6.", var_004 <= var_005)
+#OR
+print("7.", var_004 <= var_005 or var_006 > var_005)
+#AND
+print("8.", var_005 <= var_006 and var_006 == var_004)
+print()
+
+#------------------ Conditions ------------------
+print("------------------ Conditions ------------------\n")
+#if statement
+if 5 < 10:
+   print("1. Five is less than 10")
+print("   Not all numbers are equal.")
+
+#if-else statement
+animals_001 = ["cat", "lion", "dog", "rabbit", "turtle"]
+animals_with_k9 = ["cat", "lion", "dog"]
+animal_002 = "lion"
+
+if animal_002 in animals_001:
+   print("2. Your animal is in the zoo.")
+   if animal_002 in animals_with_k9:
+      print("   Aaaaand it's a k9!")
+else:
+   print("2. Your animal is not in the zoo.")
+#elif statement
+age_001 = 34
+if age_001 >= 60:
+   print("3. Senior")
+elif age_001 >= 18:
+   print("3. Adult")
+else:
+   print("3. Under-age")
+print()
+
+#------------------ Loops ------------------
+print("------------------ Loops ------------------\n")
+#While loop
+var_008 = 0
+print("1.")
+while var_008 < 4:
+   print(" ",var_008)
+   var_008 += 1
+
+#------------------ Functions ------------------
+print("------------------ Functions ------------------\n")
+#Finds length of string
+print("1.", len("Wisdom"))
+#Finds the sum of given numbers
+print("2.", sum((17, 3)))
+#Finds max or min numbers
+print("3.", min(10, 3, 6, 2))
+print("4.", max(10, 3, 6, 2))
+#Rounds a number
+var_002 = 12.54
+print("5.", round(var_002))
+#Converting to int
+print("6.", int(var_002))
+#Converting to float
+print("7.", float(var_002))
+#Absolute values
+print("8.", abs(-723))
+#Removes trailing and leading spaces
+var_007 = input("9. Enter a string: ").strip()
+print(var_007)
+print()
+
+#------------------ Lists ------------------
+print("------------------ Lists ------------------\n")
+#Creates a list
+list_of_numbers = [2, 43, 3, 7, 10]
+print("1.", list_of_numbers)
+list_of_letters = ["a", "x", "k", "p"]
+print("2.", list_of_letters)
+list_of_mix = ["g", 2, "apple", 31]
+print("3.", list_of_mix)
+#Creates a list from a string
+list_from_string = list("Test")
+print("4.", list_from_string)
+#Finds the length of a list
+list_001 = [4, 3, "kite", 6, "car"]
+print("5.", len(list_001))
+#Adds a value to the end of a list
+print("6. Before:", list_001)
+list_001.append(29)
+print("   After :", list_001)
+#Removes first occurrence of a value
+list_002 = [7, 34, 11, 83, 34, 2]
+print("7. Before:", list_002)
+list_002.remove(34)
+print("   After :", list_002)
+#Accesses item in list
+print("8.", list_002[1])
+#Accesses characters in a string
+var_003 = "Hello!"
+print("9.", var_003[4])
+#Changing elements in a list
+list_003 = ["Apple", "Milk", "Orange", "Coffee"]
+print("10. \n   Before:", list_003)
+list_003[2] = "Bread"
+print("   After:", list_003)
+#Changing character in a string wont work
+animal_001 = "Cat" #animal[1] = "o" doesn't work and throws a TypeError
+#Accesses elements from the end
+print("11.", list_003[-3])
+#Converts input into a list
+list_004 = input("Enter details: ").split()
+print("12.", list_004)
