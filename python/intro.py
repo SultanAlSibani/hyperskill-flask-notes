@@ -13,6 +13,8 @@ print("""4.
    to
    the
    shop""")
+#String interpolation
+print(f"5. The boy bought {2} apples")
 print()
 
 #------------------ Data types ------------------
@@ -41,7 +43,7 @@ boat = "SpeedyBee"
 print("1.", boat)
 boat = "Slowy"
 print("2.", boat)
-#Declares multiple variables
+#Initialises multiple variables
 test_first_name, test_last_name = "Ali", "Khan"
 print("3.", test_first_name, test_last_name)
 #r allows use of characters without escaping
@@ -68,6 +70,8 @@ print("12.", var_001 * 3)
 print("13.", 32 % 7)
 #Power
 print("14.", 3 ** 3)
+#ٌRepeating string
+print("15.", "Repeat this " * 3)
 print()
 
 #------------------ Comparisons ------------------
@@ -152,6 +156,18 @@ print("8.", abs(-723))
 #Removes trailing and leading spaces
 var_007 = input("9. Enter a string: ").strip()
 print(var_007)
+#Creates a funcion
+def hello():
+   print("10. Hello world!")
+hello()
+#Creates a funcion with arguments
+def multiply(x, y):
+   return x * y
+var_009 = multiply(5, 3)
+print(f"11. {var_009}")
+#Creates an empty function
+def function_001():
+   pass
 print()
 
 #------------------ Lists ------------------
