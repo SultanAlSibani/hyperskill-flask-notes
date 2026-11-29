@@ -132,8 +132,38 @@ print("------------------ Loops ------------------\n")
 var_008 = 0
 print("1.")
 while var_008 < 4:
-   print(" ",var_008)
+   print("     ",var_008)
    var_008 += 1
+#For loop - string
+word_001 = "World"
+print("2.")
+for character in word_001:
+   print("     ",character)
+#For loop - list
+fruits_001 = ["Apples", "Mangoes", "Grapes", "Bananas", "Oranges"]
+print("3.")
+for fruit in fruits_001:
+   print(f"    {fruit}")
+#For loop - range
+print("4.")
+for x in range(10):
+   print(x+2)
+
+print("5.")
+start = 5
+end = 60
+increment = 10
+
+for i in range(start, end, increment):
+   print(f"    {i}")
+#Nested for loop
+print("6.")
+first_names_001 = ["Omar", "Bilal"]
+last_names_001 = ["Al-Zakwani", "Al-Fawzan"]
+for first_name in first_names_001:
+   for last_name in last_names_001:
+      print(f"    {first_name} {last_name}")
+print()
 
 #------------------ Functions ------------------
 print("------------------ Functions ------------------\n")
@@ -160,7 +190,7 @@ print(var_007)
 def hello():
    print("10. Hello world!")
 hello()
-#Creates a funcion with arguments
+#Creates a funcion with parameters
 def multiply(x, y):
    return x * y
 var_009 = multiply(5, 3)
