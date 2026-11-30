@@ -1,3 +1,12 @@
+#Imports a module
+import modules
+from modules import print_module
+#Imports math module
+import math
+from random import choice
+#Imports string module
+import string
+
 #------------------ Syntax ------------------
 print("------------------ Syntax ------------------\n")
 #Prints code on console
@@ -34,6 +43,16 @@ print("5.",type("Hello"))
 print("6.",type(4))
 print("7.",type(5.2))
 print("8.",type(has_knowledge))
+#Creates a dictionary
+men_in_sports = {"Football": 10, "Basketball": 5, "Swimming": 6}
+print(f"9. {men_in_sports}")
+empty_dict = {}
+print(f"10. {empty_dict}")
+mishkak_prices = dict({"Chicken": 250}, Meat=250, Squid=300, Salmon = "later")
+print(f"11. {mishkak_prices}")
+#Creates nested dictionaries
+#test_dict = {{}}
+
 print()
 
 #------------------ Variables ------------------
@@ -48,7 +67,7 @@ test_first_name, test_last_name = "Ali", "Khan"
 print("3.", test_first_name, test_last_name)
 #r allows use of characters without escaping
 print(r"4. \ ")
-#Taking input
+#Takes input
 test_input = input("Enter a name: ")
 print("5. Greetings,", test_input)
 #Only int input
@@ -198,6 +217,23 @@ print(f"11. {var_009}")
 #Creates an empty function
 def function_001():
    pass
+#Runs an imported function
+print_module(12)
+modules.some_module(13)
+#factorial
+print(f"14. {math.factorial(6)}")
+#log
+print(f"15. {math.log(10)}")
+#pi
+print(f"16. {math.pi}")
+#e
+print(f"17. {math.e}")
+#Chooses randomly
+apples_001 = ["Red", "Pink Lady", "Green"]
+print(f"18. {choice(apples_001)}")
+#Capitalises words in a string
+var_010 = "THe boy ate a saNdwich"
+print(f"19. {string.capwords(var_010)}")
 print()
 
 #------------------ Lists ------------------
