@@ -1,2 +1,2 @@
-test_dict = {800: 10}
-print(test_dict)
+from unsafe_module import name
+print(name)

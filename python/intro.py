@@ -1,6 +1,6 @@
 #Imports a module
-import modules
-from modules import print_module
+import custom_modules
+from custom_modules import print_module
 #Imports math module
 import math
 from random import choice
@@ -51,7 +51,18 @@ print(f"10. {empty_dict}")
 mishkak_prices = dict({"Chicken": 250}, Meat=250, Squid=300, Salmon = "later")
 print(f"11. {mishkak_prices}")
 #Creates nested dictionaries
-#test_dict = {{}}
+games_dict = {"PC": {"Project Wingman": "Flight", "Battlefield 6": "Shooter"},
+              "PS5": {"Fifa 27": "Sports", "Forza Horizon 5": "Cars"}}
+print(f"12. {games_dict}")
+print(f"13. {games_dict["PC"]["Battlefield 6"]}")
+#Adding dictionaires
+test_dict = {}
+test_dict["Name"] = "Saif"
+test_dict["Age"] = 29
+test_dict["Occupation"] = "Student"
+print(f"14. {test_dict}")
+test_dict["Name"] = "Sultan"
+print(f"15. {test_dict}")
 
 print()
 
@@ -194,46 +205,55 @@ print("2.", sum((17, 3)))
 print("3.", min(10, 3, 6, 2))
 print("4.", max(10, 3, 6, 2))
 #Rounds a number
-var_002 = 12.54
-print("5.", round(var_002))
+var_002 = 12.5434
+print("5.", round(var_002, 3))
 #Converting to int
 print("6.", int(var_002))
 #Converting to float
 print("7.", float(var_002))
 #Absolute values
 print("8.", abs(-723))
+#power
+print(f"9. {pow(4, 2)}")
 #Removes trailing and leading spaces
-var_007 = input("9. Enter a string: ").strip()
+var_007 = input("10. Enter a string: ").strip()
 print(var_007)
 #Creates a funcion
 def hello():
-   print("10. Hello world!")
+   print("11. Hello world!")
 hello()
 #Creates a funcion with parameters
 def multiply(x, y):
    return x * y
 var_009 = multiply(5, 3)
-print(f"11. {var_009}")
+print(f"12. {var_009}")
 #Creates an empty function
 def function_001():
    pass
-#Runs an imported function
-print_module(12)
-modules.some_module(13)
-#factorial
-print(f"14. {math.factorial(6)}")
-#log
-print(f"15. {math.log(10)}")
-#pi
-print(f"16. {math.pi}")
-#e
-print(f"17. {math.e}")
+#Runs an imported module
+print_module(13)
+custom_modules.some_module(14)
+print(f"15. {custom_modules.first_name} {custom_modules.last_name}")
 #Chooses randomly
 apples_001 = ["Red", "Pink Lady", "Green"]
-print(f"18. {choice(apples_001)}")
+print(f"16. {choice(apples_001)}")
 #Capitalises words in a string
 var_010 = "THe boy ate a saNdwich"
-print(f"19. {string.capwords(var_010)}")
+print(f"17. {string.capwords(var_010)}")
+#factorial
+print(f"18. {math.factorial(6)}")
+#log
+print(f"19. {math.log(10)}")
+#pi
+print(f"20. {math.pi}")
+#e
+print(f"21. {math.e}")
+#floor
+print(f"22. {math.floor(4.903)}")
+#ceil
+print(f"23. {math.ceil(2.354)}")
+#square root
+print(f"24. {math.sqrt(100)}")
 print()
 
 #------------------ Lists ------------------
