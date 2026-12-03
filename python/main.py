@@ -1,5 +1,4 @@
 #Imports a module
-<<<<<<< HEAD:python/main.py
 import modules.custom_modules as custom_modules
 from modules.custom_modules import print_module
 #Imports math module
@@ -11,15 +10,6 @@ import string
 import numpy as np
 from shop.orders.create import create_order
 
-=======
-import custom_modules
-from custom_modules import print_module
-#Imports math module
-import math
-from random import choice
-#Imports string module
-import string
->>>>>>> c69508ab6df6ca829b1f44ad281c26aae01d163e:python/intro.py
 
 #------------------ Syntax ------------------
 print("------------------ Syntax ------------------\n")
@@ -268,11 +258,8 @@ print(f"22. {math.floor(4.903)}")
 print(f"23. {math.ceil(2.354)}")
 #square root
 print(f"24. {math.sqrt(100)}")
-<<<<<<< HEAD:python/main.py
 #Accesses a function from a package
 print(f"25. {create_order(15)}")
-=======
->>>>>>> c69508ab6df6ca829b1f44ad281c26aae01d163e:python/intro.py
 print()
 
 #------------------ Lists ------------------
