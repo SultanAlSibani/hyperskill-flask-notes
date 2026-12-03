@@ -1,3 +1,16 @@
+#Imports a module
+import modules.custom_modules as custom_modules
+from modules.custom_modules import print_module
+#Imports math module
+import math 
+from random import choice
+#Imports string module
+import string
+#Imports a package
+import numpy as np
+from shop.orders.create import create_order
+
+
 #------------------ Syntax ------------------
 print("------------------ Syntax ------------------\n")
 #Prints code on console
@@ -13,6 +26,8 @@ print("""4.
    to
    the
    shop""")
+#String interpolation
+print(f"5. The boy bought {2} apples")
 print()
 
 #------------------ Data types ------------------
@@ -32,6 +47,27 @@ print("5.",type("Hello"))
 print("6.",type(4))
 print("7.",type(5.2))
 print("8.",type(has_knowledge))
+#Creates a dictionary
+men_in_sports = {"Football": 10, "Basketball": 5, "Swimming": 6}
+print(f"9. {men_in_sports}")
+empty_dict = {}
+print(f"10. {empty_dict}")
+mishkak_prices = dict({"Chicken": 250}, Meat=250, Squid=300, Salmon = "later")
+print(f"11. {mishkak_prices}")
+#Creates nested dictionaries
+games_dict = {"PC": {"Project Wingman": "Flight", "Battlefield 6": "Shooter"},
+              "PS5": {"Fifa 27": "Sports", "Forza Horizon 5": "Cars"}}
+print(f"12. {games_dict}")
+print(f"13. {games_dict["PC"]["Battlefield 6"]}")
+#Adding dictionaires
+test_dict = {}
+test_dict["Name"] = "Saif"
+test_dict["Age"] = 29
+test_dict["Occupation"] = "Student"
+print(f"14. {test_dict}")
+test_dict["Name"] = "Sultan"
+print(f"15. {test_dict}")
+
 print()
 
 #------------------ Variables ------------------
@@ -41,12 +77,12 @@ boat = "SpeedyBee"
 print("1.", boat)
 boat = "Slowy"
 print("2.", boat)
-#Declares multiple variables
+#Initialises multiple variables
 test_first_name, test_last_name = "Ali", "Khan"
 print("3.", test_first_name, test_last_name)
 #r allows use of characters without escaping
 print(r"4. \ ")
-#Taking input
+#Takes input
 test_input = input("Enter a name: ")
 print("5. Greetings,", test_input)
 #Only int input
@@ -68,6 +104,8 @@ print("12.", var_001 * 3)
 print("13.", 32 % 7)
 #Power
 print("14.", 3 ** 3)
+#ٌRepeating string
+print("15.", "Repeat this " * 3)
 print()
 
 #------------------ Comparisons ------------------
@@ -128,8 +166,38 @@ print("------------------ Loops ------------------\n")
 var_008 = 0
 print("1.")
 while var_008 < 4:
-   print(" ",var_008)
+   print("     ",var_008)
    var_008 += 1
+#For loop - string
+word_001 = "World"
+print("2.")
+for character in word_001:
+   print("     ",character)
+#For loop - list
+fruits_001 = ["Apples", "Mangoes", "Grapes", "Bananas", "Oranges"]
+print("3.")
+for fruit in fruits_001:
+   print(f"    {fruit}")
+#For loop - range
+print("4.")
+for x in range(10):
+   print(x+2)
+
+print("5.")
+start = 5
+end = 60
+increment = 10
+
+for i in range(start, end, increment):
+   print(f"    {i}")
+#Nested for loop
+print("6.")
+first_names_001 = ["Omar", "Bilal"]
+last_names_001 = ["Al-Zakwani", "Al-Fawzan"]
+for first_name in first_names_001:
+   for last_name in last_names_001:
+      print(f"    {first_name} {last_name}")
+print()
 
 #------------------ Functions ------------------
 print("------------------ Functions ------------------\n")
@@ -141,17 +209,57 @@ print("2.", sum((17, 3)))
 print("3.", min(10, 3, 6, 2))
 print("4.", max(10, 3, 6, 2))
 #Rounds a number
-var_002 = 12.54
-print("5.", round(var_002))
+var_002 = 12.5434
+print("5.", round(var_002, 3))
 #Converting to int
 print("6.", int(var_002))
 #Converting to float
 print("7.", float(var_002))
 #Absolute values
 print("8.", abs(-723))
+#power
+print(f"9. {pow(4, 2)}")
 #Removes trailing and leading spaces
-var_007 = input("9. Enter a string: ").strip()
+var_007 = input("10. Enter a string: ").strip()
 print(var_007)
+#Creates a funcion
+def hello():
+   print("11. Hello world!")
+hello()
+#Creates a funcion with parameters
+def multiply(x, y):
+   return x * y
+var_009 = multiply(5, 3)
+print(f"12. {var_009}")
+#Creates an empty function
+def function_001():
+   pass
+#Runs an imported module
+print_module(13)
+custom_modules.some_module(14)
+print(f"15. {custom_modules.first_name} {custom_modules.last_name}")
+#Chooses randomly
+apples_001 = ["Red", "Pink Lady", "Green"]
+print(f"16. {choice(apples_001)}")
+#Capitalises words in a string
+var_010 = "THe boy ate a saNdwich"
+print(f"17. {string.capwords(var_010)}")
+#factorial
+print(f"18. {math.factorial(6)}")
+#log
+print(f"19. {math.log(10)}")
+#pi
+print(f"20. {math.pi}")
+#e
+print(f"21. {math.e}")
+#floor
+print(f"22. {math.floor(4.903)}")
+#ceil
+print(f"23. {math.ceil(2.354)}")
+#square root
+print(f"24. {math.sqrt(100)}")
+#Accesses a function from a package
+print(f"25. {create_order(15)}")
 print()
 
 #------------------ Lists ------------------
