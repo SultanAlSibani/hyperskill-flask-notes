@@ -259,7 +259,7 @@ print(f"23. {math.ceil(2.354)}")
 #square root
 print(f"24. {math.sqrt(100)}")
 #Accesses a function from a package
-print(f"25. {create_order(15)}")
+create_order(25, 15)
 print()
 
 #------------------ Lists ------------------
