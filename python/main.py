@@ -9,7 +9,8 @@ import string
 #Imports a package
 import numpy as np
 from shop.orders.create import create_order
-
+#Starts using requests
+import requests
 
 #------------------ Syntax ------------------
 print("------------------ Syntax ------------------\n")
@@ -303,3 +304,30 @@ print("11.", list_003[-3])
 #Converts input into a list
 list_004 = input("Enter details: ").split()
 print("12.", list_004)
+print()
+
+#------------------ HTTP ------------------
+print("------------------ HTTP ------------------\n")
+#Retrieves informations from a server
+request_001 = requests.get("https://hyperskill.org/learn/step/6752")
+print(f"1. {request_001}")
+#Accesses response code
+print(f"2. {request_001.status_code}")
+if request_001:
+   print(f"3. Success")
+else:
+   print(f"3. Fail")
+#Reads content of server response
+request_001.text
+#Finds the exact encoding
+print(f"4. {request_001.encoding}")
+#Reads the header
+request_001.headers
+#Accesses headers
+print(f"5. {request_001.headers["content-type"]}")
+print()
+
+#------------------ Files ------------------
+print("------------------ Files ------------------\n")
+#Accesses a file
+my_file = open(r"C:\Users\sulta\github\hyperskill-flask-notes\python\other\requirements.txt")
