@@ -335,7 +335,7 @@ print("------------------ JSON ------------------\n")
 #Converts python dictionary to a JSON file
 with open("books.json","w") as json_file:
    json.dump(books_dict, json_file)
-#Converts dictionary to a JSON string
+#Converts python dictionary to a JSON string
 json_str = json.dumps(books_dict, indent=2)
 print(f"1. {type(json_str)}")
 #Converts JSON data to python object
