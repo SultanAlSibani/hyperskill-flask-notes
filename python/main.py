@@ -11,6 +11,9 @@ import numpy as np
 from shop.orders.create import create_order
 #Starts using requests
 import requests
+#Import JSON
+import json
+from modules.books import books_dict
 
 #------------------ Syntax ------------------
 print("------------------ Syntax ------------------\n")
@@ -327,7 +330,19 @@ request_001.headers
 print(f"5. {request_001.headers["content-type"]}")
 print()
 
-#------------------ Files ------------------
-print("------------------ Files ------------------\n")
-#Accesses a file
-my_file = open(r"C:\Users\sulta\github\hyperskill-flask-notes\python\other\requirements.txt")
+#------------------ JSON ------------------
+print("------------------ JSON ------------------\n")
+#Converts python dictionary to a JSON file
+with open("books.json","w") as json_file:
+   json.dump(books_dict, json_file)
+#Converts dictionary to a JSON string
+json_str = json.dumps(books_dict, indent=2)
+print(f"1. {type(json_str)}")
+#Converts JSON data to python object
+with open("books.json", "r") as json_file:
+    books_dict_from_json = json.load(json_file)
+print(f"2. {type (books_dict_from_json)}")
+print(f"3. {books_dict_from_json == books_dict}")
+#Converts a JSON string to a python object
+python_str = json.loads(json_str)
+print(f"4. {type(python_str)}")
