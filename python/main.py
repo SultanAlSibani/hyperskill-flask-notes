@@ -186,12 +186,10 @@ for fruit in fruits_001:
 print("4.")
 for x in range(10):
    print(x+2)
-
 print("5.")
 start = 5
 end = 60
 increment = 10
-
 for i in range(start, end, increment):
    print(f"    {i}")
 #Nested for loop
@@ -201,6 +199,22 @@ last_names_001 = ["Al-Zakwani", "Al-Fawzan"]
 for first_name in first_names_001:
    for last_name in last_names_001:
       print(f"    {first_name} {last_name}")
+#Breaks the loop
+animals_002 = ["Cat", "Dolphin","Bird", "Wolf"]
+print("7.")
+for animal_003 in animals_002:
+   print("     ", animal_003)
+   if animal_003 == "Bird":
+      break
+#Continues the iteration
+print("8.")
+for animal_004 in animals_002:
+   if animal_004 == "Dolphin":
+      continue
+   print("     ",animal_004)
+#Pass - does nothing
+#while True:
+   #pass
 print()
 
 #------------------ Functions ------------------
@@ -245,25 +259,31 @@ print(f"15. {custom_modules.first_name} {custom_modules.last_name}")
 #Chooses randomly
 apples_001 = ["Red", "Pink Lady", "Green"]
 print(f"16. {choice(apples_001)}")
-#Capitalises words in a string
+#Upper cases all characters in a string
+test_string_001 = "The man was great"
+print(f"17. {test_string_001}")
+print(f"18. {test_string_001.upper()}")
+#Lower cases all characters in a string
+print(f"19. {test_string_001.lower()}")
+#Capitalises first letters in a string
 var_010 = "THe boy ate a saNdwich"
-print(f"17. {string.capwords(var_010)}")
+print(f"20. {string.capwords(var_010)}")
 #factorial
-print(f"18. {math.factorial(6)}")
+print(f"21. {math.factorial(6)}")
 #log
-print(f"19. {math.log(10)}")
+print(f"22. {math.log(10)}")
 #pi
-print(f"20. {math.pi}")
+print(f"23. {math.pi}")
 #e
-print(f"21. {math.e}")
+print(f"24. {math.e}")
 #floor
-print(f"22. {math.floor(4.903)}")
+print(f"25. {math.floor(4.903)}")
 #ceil
-print(f"23. {math.ceil(2.354)}")
+print(f"26. {math.ceil(2.354)}")
 #square root
-print(f"24. {math.sqrt(100)}")
+print(f"27. {math.sqrt(100)}")
 #Accesses a function from a package
-create_order(25, 15)
+create_order(28, 15)
 print()
 
 #------------------ Lists ------------------
@@ -275,38 +295,38 @@ list_of_letters = ["a", "x", "k", "p"]
 print("2.", list_of_letters)
 list_of_mix = ["g", 2, "apple", 31]
 print("3.", list_of_mix)
-#Creates a list from a string
+#Creates a list of characters from a string
 list_from_string = list("Test")
 print("4.", list_from_string)
+#Creates a list of groups of characters from a string
+list_of_words = "The boy ate a burger"
+print(f"5. {list_of_words.split()}")
 #Finds the length of a list
 list_001 = [4, 3, "kite", 6, "car"]
-print("5.", len(list_001))
+print("6.", len(list_001))
 #Adds a value to the end of a list
-print("6. Before:", list_001)
+print("7. Before:", list_001)
 list_001.append(29)
 print("   After :", list_001)
 #Removes first occurrence of a value
 list_002 = [7, 34, 11, 83, 34, 2]
-print("7. Before:", list_002)
+print("8. Before:", list_002)
 list_002.remove(34)
 print("   After :", list_002)
 #Accesses item in list
-print("8.", list_002[1])
+print("9.", list_002[1])
 #Accesses characters in a string
 var_003 = "Hello!"
-print("9.", var_003[4])
+print("10.", var_003[4])
 #Changing elements in a list
 list_003 = ["Apple", "Milk", "Orange", "Coffee"]
-print("10. \n   Before:", list_003)
+print("11. \n   Before:", list_003)
 list_003[2] = "Bread"
 print("   After:", list_003)
 #Changing character in a string wont work
 animal_001 = "Cat" #animal[1] = "o" doesn't work and throws a TypeError
 #Accesses elements from the end
-print("11.", list_003[-3])
-#Converts input into a list
-list_004 = input("Enter details: ").split()
-print("12.", list_004)
+print("12.", list_003[-3])
 print()
 
 #------------------ HTTP ------------------
