@@ -1,0 +1,15 @@
+while True:
+    new_amount = 0
+    in_cache = False
+    target_currency = input("Enter target currency: ")
+    if target_currency == "":
+            break
+    amount = input("Enter amount: ")
+    if amount == "":
+            break
+    amount = float(amount)
+    print("Checking the cache...")
+
+    for cached_currency in currency_cache:
+        if target_currency == cached_currency:
+              in_cache = True

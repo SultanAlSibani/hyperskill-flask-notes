@@ -1,17 +1,33 @@
-counter_incorrect = 0
-counter_correct = 0
-did_lose = False
-scores = input().split()
-for char in range(len(scores)):
-    if scores[char] == "I":
-        counter_incorrect = counter_incorrect + 1
-        if counter_incorrect == 3:
-            print(f"Game over\n{counter_correct}")
-            did_lose = True
-            break
-    else:
-        counter_correct = counter_correct + 1
+# write your code here!
+import requests
 
-if did_lose == False:
-    print(f"You won\n{counter_correct}")
-        
+currency_cache = {}
+source_currency = input("Enter source currency: ").lower()
+
+site = f"http://www.floatrates.com/daily/{source_currency}.json"
+request = requests.get(site).json()
+USD = float(request['usd']['rate'])
+currency_cache["usd"] = USD
+EUR = float(request['eur']['rate'])
+currency_cache['eur'] = EUR
+
+while True:
+    final_amount = 0
+    target_currency = input("Enter target currency: ").lower()
+    if target_currency == "":
+            break
+    amount = input("Enter amount: ")
+    if amount == "":
+            break
+    amount = float(amount)
+
+    print(currency_cache[target_currency])
+    print("Checking the cache...")
+    in_cache = False
+    for cached_currency in currency_cache:
+        if target_currency == cached_currency:
+              in_cache = True
+              print(f"{amount * currency_cache[target_currency]}")
+              break
+        else:
+              pass
