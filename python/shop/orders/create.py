@@ -5,4 +5,4 @@ def create_order(line_number, amount):
     if validate.is_valid(amount):
         print(f"{line_number}. Order created: {amount} {config.CURRENCY}")
     else:
-        print("{line_number}. Invalid amount")
+        print(f"{line_number}. Invalid amount")

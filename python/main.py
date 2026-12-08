@@ -62,7 +62,7 @@ print(f"11. {mishkak_prices}")
 games_dict = {"PC": {"Project Wingman": "Flight", "Battlefield 6": "Shooter"},
               "PS5": {"Fifa 27": "Sports", "Forza Horizon 5": "Cars"}}
 print(f"12. {games_dict}")
-print(f"13. {games_dict["PC"]["Battlefield 6"]}")
+print(f"13. {games_dict['PC']['Battlefield 6']}")
 #Adding dictionaires
 test_dict = {}
 test_dict["Name"] = "Saif"
@@ -89,11 +89,11 @@ print(r"4. \ ")
 #Takes input
 test_input = input("Enter a name: ")
 print("5. Greetings,", test_input)
-#Only int input
+#Converts string input to int
 print("Enter an int:")
 test_int_input = int(input())
 print("6.", type(test_int_input))
-#Only float input
+#Converts string input to float
 print("Enter a float:")
 test_float_input = float(input())
 print("7.", type(test_float_input))
@@ -347,7 +347,7 @@ print(f"4. {request_001.encoding}")
 #Reads the header
 request_001.headers
 #Accesses headers
-print(f"5. {request_001.headers["content-type"]}")
+print(f"5. {request_001.headers['content-type']}")
 print()
 
 #------------------ JSON ------------------
