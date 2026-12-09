@@ -1,0 +1,177 @@
+Exercise 1: Order Webhook Parser (Difficulty 1)
+
+Scenario: Your shop receives each new order as a JSON string from the website. Before the backend stores it, it needs to read it, add a status and send it back out as JSON.
+
+Requirements:
+
+[ ] Put this string in a variable (single quotes outside):
+{"order_id": 1042, "customer": "Faris", "items": {"Dates": 3, "Honey": 2}}
+[ ] Convert it to a Python object and print its type.
+[ ] Print the order id and customer using an f-string.
+[ ] Print how many Dates were ordered, reading it from the nested dictionary.
+[ ] Change the customer to "Faris Juma" and add the key "status" with the value "received".
+[ ] Convert the object back to a JSON string with 2-space indentation, print it, then print its type.
+
+Example output:
+
+<class 'dict'>
+Order 1042 for Faris
+Dates ordered: 3
+{
+  "order_id": 1042,
+  "customer": "Faris Juma",
+  "items": {
+    "Dates": 3,
+    "Honey": 2
+  },
+  "status": "received"
+}
+<class 'str'>
+
+Concepts used: json.loads, json.dumps(indent=2), nested dictionaries, adding and changing keys, f-strings, type
+
+Exercise 2: Health-Check Monitor (Difficulty 2)
+
+Resembles: a monitoring or SRE-style take-home task.
+
+Scenario: A job pings your services every few minutes and stores the HTTP status codes in a list. You need to label each one and raise an alert if too many checks failed.
+
+Requirements:
+
+[ ] Write a function classify_status(code) that returns "success" for 200–299, "redirect" for 300–399, "client error" for 400–499, "server error" for 500–599, and "unknown" for anything else.
+[ ] Use this list: [200, 301, 404, 200, 503, 500, 201, 999]. Loop over it and print code: label for each.
+[ ] Count the successes and the errors (client and server errors together) with +=.
+[ ] Print the number of checks, successes and errors.
+[ ] Print the error rate as a percentage rounded to 1 decimal place.
+[ ] If the error rate is above 25, print an alert line.
+
+Example output:
+
+200: success
+301: redirect
+404: client error
+200: success
+503: server error
+500: server error
+201: success
+999: unknown
+Checks: 8
+Successful: 3
+Errors: 3
+Error rate: 37.5%
+ALERT: error rate above 25%
+
+Concepts used: def/return, elif, comparisons with and, for, +=, /, round(x, 1), f-strings
+
+Exercise 3: Pricing Package (Difficulty 3)
+
+Scenario: The shop's pricing logic is moving into your existing shop package so any script can reuse it.
+
+Requirements:
+
+[ ] Create shop/catalog.py with a CATALOG list of dictionaries ("name" and "price" in baisa): Dates 1500, Honey 2800, Frankincense 4500.
+[ ] In the same file, write find_price(name). It loops through CATALOG and returns the price, or 0 if the name isn't found.
+[ ] In shop/orders/validate.py, keep your existing is_valid(amount) and add is_valid_quantity(quantity). It returns True only for quantities from 1 to 50.
+[ ] Create shop/orders/pricing.py with line_subtotal(price, quantity), line_vat(subtotal) (5%, whole baisa, rounded down) and line_total(price, quantity). The last one must call the other two.
+[ ] In pricing.py, add a quick self-test under if __name__ == "__main__": that prints line_total(1500, 3). It must print only when you run that file directly, not when it's imported.
+[ ] In a script next to shop/, write a function show_order_line(name, quantity) that uses the package. Call it with ("Dates", 3), ("Honey", 2), ("Saffron", 1) and ("Dates", 0). Use is_valid on the price to detect unknown products, and print the currency from shop/config.py.
+
+Example output:
+
+Dates x3: 4725 OMR
+Honey x2: 5880 OMR
+Unknown product: Saffron
+Invalid quantity: 0
+
+Concepts used: your own packages and imports, def/return, list of dictionaries, for, ==, and, if __name__ == "__main__", //, f-strings
+
+Exercise 4: Orders Report (Difficulty 4)
+
+Resembles: a log or report aggregation task.
+
+Scenario: At the end of the day the owner wants a report from the orders file. Save this as orders_sample.json:
+
+json
+{
+  "orders": [
+    {"order_id": 1001, "product": "Dates", "quantity": 3, "total": 4725, "status": "paid"},
+    {"order_id": 1002, "product": "Honey", "quantity": 1, "total": 2940, "status": "cancelled"},
+    {"order_id": 1003, "product": "Frankincense", "quantity": 2, "total": 9450, "status": "paid"},
+    {"order_id": 1004, "product": "Dates", "quantity": 2, "total": 3150, "status": "paid"},
+    {"order_id": 1005, "product": "Honey", "quantity": 2, "total": 5880, "status": "pending"}
+  ]
+}
+
+Requirements:
+
+[ ] Load the file with with open(...) and read the list under "orders".
+[ ] Print each order as #id product xquantity: total CURRENCY (status). Take the currency from shop/config.py.
+[ ] After any order with a total above 5000, print ^ large order.
+[ ] Count paid orders and cancelled orders.
+[ ] Add up only the paid totals. Use continue to skip unpaid orders in that part.
+[ ] Track the largest paid order (its id and total) with a variable and a comparison.
+[ ] Print the average paid order, rounded to a whole number.
+
+Example output:
+
+#1001 Dates x3: 4725 OMR (paid)
+#1002 Honey x1: 2940 OMR (cancelled)
+#1003 Frankincense x2: 9450 OMR (paid)
+   ^ large order
+#1004 Dates x2: 3150 OMR (paid)
+#1005 Honey x2: 5880 OMR (pending)
+   ^ large order
+Paid orders: 3
+Cancelled orders: 1
+Paid revenue: 17325 OMR
+Largest paid order: #1003 (9450 OMR)
+Average paid order: 5775 OMR
+
+Concepts used: with open, json.load, nested dictionaries and lists, for, continue, +=, comparisons, round, imports, f-strings
+
+Exercise 5: Order Intake CLI, Capstone (Difficulty 5)
+
+Resembles: a take-home "build a small order system" task.
+
+Scenario: Combine everything. A clerk types orders in a loop, the script validates them with your package, saves them to JSON, and your Exercise 4 report can read the result.
+
+Requirements:
+
+[ ] Start order ids at 1001 and keep an empty list of orders.
+[ ] Loop forever. Ask for the product name, and stop when the cleaned input is empty.
+[ ] Clean the name with .strip() and string.capwords.
+[ ] If the product isn't in the catalog, print Unknown product and ask again.
+[ ] Read the quantity as an int. If it's invalid, print Invalid quantity and ask again. Rejected entries must not use up an order id.
+[ ] For a valid order, calculate the total with your pricing functions and store a dictionary in the same format as orders_sample.json, with "status": "paid". Print a confirmation and move to the next id.
+[ ] After the loop, if there are no orders, print No orders entered.
+[ ] Otherwise write {"orders": [...]} to orders.json, read it back, and print whether the loaded data equals what you wrote.
+[ ] Print how many orders were saved and the total revenue.
+[ ] Your Exercise 4 script must work on orders.json when you change only the filename.
+
+Example session (prompts abbreviated):
+
+Product (blank to finish): dates
+Quantity: 3
+Order #1001 created: 4725 OMR
+Product (blank to finish): Saffron
+Unknown product
+Product (blank to finish):   honey 
+Quantity: 0
+Invalid quantity
+Product (blank to finish): HONEY
+Quantity: 2
+Order #1002 created: 5880 OMR
+Product (blank to finish):
+Saved 2 orders to orders.json
+Revenue: 10605 OMR
+File matches memory: True
+
+Concepts used: while, break, continue, input, .strip(), string.capwords, your package, dictionaries, append, +=, json.dump/json.load, ==, if/else, f-strings
+
+Mini-project idea
+
+Exercises 3 to 5 together make a portfolio-ready "Shop Order CLI". Put it on GitHub with a short README, a UTF-8 requirements.txt listing what it actually imports, and a sample orders_sample.json. Your currency converter (test.py) is also worth tidying up for GitHub, with consistent indentation and a README.
+
+I didn't use .json() on a response in any exercise. It's in test.py but not in your main.py notes, so the exercises use json.loads on text instead.
+
+Gap worth filling: try/except. Right now int(input()) and requests.get() crash on bad input or a missing network. Dictionary .get() and in on a dictionary would also simplify the catalog lookup.
