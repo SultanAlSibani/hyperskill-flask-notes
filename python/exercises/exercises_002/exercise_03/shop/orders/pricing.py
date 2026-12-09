@@ -1,4 +1,5 @@
 import math
+from .. import config
 def line_subtotal(price, quantity):
     return price * quantity
     
@@ -8,7 +9,7 @@ def line_vat(subtotal):
 def line_total(price, quanity):
     subtotal = line_subtotal(price, quanity)
     vat = line_vat(subtotal)
-    return subtotal + vat
+    return f"{subtotal + vat} {config.CURRENCY}"
 
 if __name__ == "__main__":
     print(f"{line_total(1500, 3)}")

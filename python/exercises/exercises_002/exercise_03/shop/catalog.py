@@ -8,5 +8,5 @@ def find_price(name):
             return items[item]
     if is_found == False:
         return 0
-
-print(find_price("Honey"))
+if __name__ == "__main__":
+    print(find_price("Honey"))
