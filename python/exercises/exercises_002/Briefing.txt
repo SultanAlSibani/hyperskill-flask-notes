@@ -167,11 +167,3 @@ Revenue: 10605 OMR
 File matches memory: True
 
 Concepts used: while, break, continue, input, .strip(), string.capwords, your package, dictionaries, append, +=, json.dump/json.load, ==, if/else, f-strings
-
-Mini-project idea
-
-Exercises 3 to 5 together make a portfolio-ready "Shop Order CLI". Put it on GitHub with a short README, a UTF-8 requirements.txt listing what it actually imports, and a sample orders_sample.json. Your currency converter (test.py) is also worth tidying up for GitHub, with consistent indentation and a README.
-
-I didn't use .json() on a response in any exercise. It's in test.py but not in your main.py notes, so the exercises use json.loads on text instead.
-
-Gap worth filling: try/except. Right now int(input()) and requests.get() crash on bad input or a missing network. Dictionary .get() and in on a dictionary would also simplify the catalog lookup.

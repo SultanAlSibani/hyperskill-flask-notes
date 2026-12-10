@@ -1,0 +1,9 @@
+{
+  "python.terminal.useEnvFile": true,
+  "python.terminal.executeInFileDir": false,
+  "terminal.integrated.env.windows": {
+    "PYTHONPATH": "${workspaceFolder}\\python"
+  },
+  "python.envFile": "${workspaceFolder}/.env",
+  "python-envs.defaultEnvManager": "ms-python.python:system"
+}
