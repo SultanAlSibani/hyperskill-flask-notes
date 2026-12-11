@@ -1,13 +1,23 @@
 import json
 from pathlib import Path
 from exercises.exercises_002.exercise_03.shop.config import CURRENCY
+print("Working folder:", Path.cwd())
+print("Script file:", __file__)
+
+orders_file = Path(__file__).parent / "orders.json"
 products = []
 
 orders_path = r"C:\Users\sulta\github\hyperskill-flask-notes\python\exercises\exercises_002\exercise_04\orders_sample.json"
 with open(f"{orders_path}", "r") as json_file:
     orders = json.load(json_file)
 
-while True:  
+order_id = 1001
+product_counter = 0
+revenue = 0
+
+while True:
+    price_before = 0
+    price_after = 0
     product_name = input("Product (blank to finish): ").strip().capitalize()
     if product_name == "":
         break
@@ -20,15 +30,26 @@ while True:
           print("Unknown product")
     else:
         quantity = int(input("Quantity: "))
-
-        price_before = 0
-        price_after = 0
-        order_id = 1001
-        product_counter = 0
-        
-        
-        price_after = quantity * price_before
-        products.append({"order_id":order_id, "name": product_name, "quantity": quantity, "total_price": price_after})
-        print(f"Order #{products[product_counter]['order_id']} created: {products[product_counter]['total_price']} {CURRENCY}")
-        product_counter += 1
-        order_id += 1
+        if quantity == 0:
+             print("Invalid quality")
+        else:
+            price_after = quantity * price_before
+            revenue += price_after
+            products.append({"order_id":order_id, "product": product_name, "quantity": quantity, "total": price_after, "status": "paid"})
+            print(f"Order #{products[product_counter]['order_id']} created: {products[product_counter]['total']} {CURRENCY}")
+            product_counter += 1
+            order_id += 1
+if len(products) == 0:
+     print("No orders entered.")
+elif len(products) == 1:
+    with open(orders_file, "w") as json_file:
+        json.dump({"orders": products}, json_file)
+    print(f"Saved {len(products)} order to orders.json")
+    print(f"Revenue: {revenue} {CURRENCY}")
+    print(f"File matches memory: ")
+else:
+    with open(orders_file, "w") as json_file:
+            json.dump({"orders": products}, json_file)
+    print(f"Saved {len(products)} orders to orders.json")
+    print(f"Revenue: {revenue} {CURRENCY}")
+    print(f"File matches memory: ")
