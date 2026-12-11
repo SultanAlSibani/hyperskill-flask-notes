@@ -2,8 +2,9 @@ import json
 from pathlib import Path
 from exercises.exercises_002.exercise_03.shop.config import CURRENCY
 
-orders_path = Path(__file__).parent / "orders_sample.json"
-with open(f"{orders_path}", "r") as json_file:
+orders_path_001 = Path(__file__).parent / "orders_sample.json"
+orders_path_002 = r"python\exercises\exercises_002\exercise_05\orders.json"
+with open(f"{orders_path_001}", "r") as json_file:
     orders = json.load(json_file)
 
 cancelled_orders = 0

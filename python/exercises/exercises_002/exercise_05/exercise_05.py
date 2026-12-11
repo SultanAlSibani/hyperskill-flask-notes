@@ -1,10 +1,9 @@
 import json
 from pathlib import Path
 from exercises.exercises_002.exercise_03.shop.config import CURRENCY
-print("Working folder:", Path.cwd())
-print("Script file:", __file__)
 
 orders_file = Path(__file__).parent / "orders.json"
+products_dict = {}
 products = []
 
 orders_path = r"C:\Users\sulta\github\hyperskill-flask-notes\python\exercises\exercises_002\exercise_04\orders_sample.json"
@@ -39,17 +38,21 @@ while True:
             print(f"Order #{products[product_counter]['order_id']} created: {products[product_counter]['total']} {CURRENCY}")
             product_counter += 1
             order_id += 1
+products_dict["orders"] = products
 if len(products) == 0:
      print("No orders entered.")
 elif len(products) == 1:
     with open(orders_file, "w") as json_file:
-        json.dump({"orders": products}, json_file)
+        json.dump(products_dict, json_file)
     print(f"Saved {len(products)} order to orders.json")
     print(f"Revenue: {revenue} {CURRENCY}")
     print(f"File matches memory: ")
 else:
     with open(orders_file, "w") as json_file:
-            json.dump({"orders": products}, json_file)
+            json.dump(products_dict, json_file)
     print(f"Saved {len(products)} orders to orders.json")
     print(f"Revenue: {revenue} {CURRENCY}")
-    print(f"File matches memory: ")
+
+with open(r"python\exercises\exercises_002\exercise_05\orders.json", "r") as json_file:
+    orders_dict_from_json = json.load(json_file)
+print(f"File matches memory: {orders_dict_from_json == products_dict}")
