@@ -1,4 +1,3 @@
-import math
 def line_subtotal(price, quantity):
     return price * quantity
     
