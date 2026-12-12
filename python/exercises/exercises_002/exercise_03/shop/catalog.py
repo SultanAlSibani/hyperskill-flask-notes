@@ -5,8 +5,9 @@ def find_price(name):
     for item in items:
         if item == name:
             is_found = True
-            return items[item]
+            output = items[item]
     if is_found == False:
-        return 0
+        output = 0
+    return output
 if __name__ == "__main__":
     print(find_price("Honey"))

@@ -1,9 +1,39 @@
 {
   "orders": [
-    {"order_id": 1001, "product": "Dates", "quantity": 3, "total": 4725, "status": "paid"},
-    {"order_id": 1002, "product": "Honey", "quantity": 1, "total": 2940, "status": "cancelled"},
-    {"order_id": 1003, "product": "Frankincense", "quantity": 2, "total": 9450, "status": "paid"},
-    {"order_id": 1004, "product": "Dates", "quantity": 2, "total": 3150, "status": "paid"},
-    {"order_id": 1005, "product": "Honey", "quantity": 2, "total": 5880, "status": "pending"}
+    {
+      "order_id": 1001,
+      "product": "Dates",
+      "quantity": 3,
+      "total": 4725,
+      "status": "paid"
+    },
+    {
+      "order_id": 1002,
+      "product": "Honey",
+      "quantity": 1,
+      "total": 2940,
+      "status": "cancelled"
+    },
+    {
+      "order_id": 1003,
+      "product": "Frankincense",
+      "quantity": 2,
+      "total": 9450,
+      "status": "paid"
+    },
+    {
+      "order_id": 1004,
+      "product": "Dates",
+      "quantity": 2,
+      "total": 3150,
+      "status": "paid"
+    },
+    {
+      "order_id": 1005,
+      "product": "Honey",
+      "quantity": 2,
+      "total": 5880,
+      "status": "pending"
+    }
   ]
 }
