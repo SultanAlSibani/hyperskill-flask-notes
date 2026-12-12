@@ -8,7 +8,7 @@ def line_vat(subtotal):
 def line_total(price, quantity):
     subtotal = line_subtotal(price, quantity)
     vat = line_vat(subtotal)
-    return int(subtotal + vat)
+    return subtotal + vat
 
 if __name__ == "__main__":
     print(f"{line_total(1500, 3)}")

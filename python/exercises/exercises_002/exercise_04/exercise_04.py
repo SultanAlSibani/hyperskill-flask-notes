@@ -3,7 +3,6 @@ from pathlib import Path
 from exercises.exercises_002.exercise_03.shop.config import CURRENCY
 
 orders_path_001 = Path(__file__).parent / "orders_sample.json"
-orders_path_002 = r"python\exercises\exercises_002\exercise_05\orders.json"
 with open(f"{orders_path_001}", "r") as json_file:
     orders = json.load(json_file)
 
@@ -22,15 +21,15 @@ if __name__ == "__main__":
         
         if order['total'] > 5000:
             print("  ^ large order")   
-        if order['status'] != "paid"
+        if order['status'] != "paid":
             continue
-        if order['status'] == "paid":
-            paid_orders += 1
-            paid_revenue += order['total']
-            if order['total'] > largest_paid_revenue:
-                largest_paid_revenue = order['total']
-                largest_paid_id = order['order_id']
         
+        paid_orders += 1
+        paid_revenue += order['total']
+        if order['total'] > largest_paid_revenue:
+            largest_paid_revenue = order['total']
+            largest_paid_id = order['order_id']
+    
     if paid_orders > 0:
         avg_paid_revenue = round(paid_revenue / paid_orders)
     print(f"Paid orders: {paid_orders}")

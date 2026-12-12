@@ -28,7 +28,7 @@ for code in list_of_codes:
     label = classify_status(code)
     if label == "success":
         success += 1
-    elif label == "client error" or classify_status(code) == "server error":
+    elif label == "client error" or label == "server error":
         errors += 1
 
 error_rate = round((errors / checks * 100), 1)

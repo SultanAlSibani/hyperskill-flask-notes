@@ -6,10 +6,12 @@ from shop.orders import validate
 
 def show_order_line(name, quantity):
     price = find_price(name)
-    if validate.is_valid_quantity(quantity) == True:
-        print(f"{name} x{quantity}: {line_total(price, quantity)} {CURRENCY}")
-    else:
-            print(f"Invalid quantity: {quantity}")       
+    if validate.is_valid(price):
+        if validate.is_valid_quantity(quantity) == True:
+            print(f"{name} x{quantity}: {line_total(price, quantity)} {CURRENCY}")
+        else:
+                print(f"Invalid quantity: {quantity}") 
+
 show_order_line("Dates", 3)
 show_order_line("Honey", 2)
 show_order_line("Saffron", 1)
