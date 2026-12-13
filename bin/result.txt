@@ -1,0 +1,2 @@
+life_file.txt
+note.txt
