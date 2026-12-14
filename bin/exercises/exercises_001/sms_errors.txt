@@ -1,0 +1,1 @@
+booking_app.sh: line 7: send_sms: command not found

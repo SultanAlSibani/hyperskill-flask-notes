@@ -21,5 +21,7 @@ function_01 "Sultan" 29
 echo "8. This is a test" >> my_file.txt
 #Adds new content to file with overwriting
 echo "9. Life is a test" > life_file.txt
+#Saves Error to a file
+command "ERROR!" 2> ./tmp/log.txt
 #Pipe operator: grep looks for all occurrences of "m"
 echo -e "10. Hmm...\nBrr...\nMmm..." | grep "m"

@@ -1,0 +1,2 @@
+ERROR: database offline
+ERROR: payment failed
