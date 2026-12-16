@@ -16,6 +16,7 @@ import json
 from modules.books import books_dict
 #Imports class
 from Book import Book
+from pathlib import Path
 
 #------------------ Syntax ------------------
 print("------------------ Syntax ------------------\n")
@@ -268,25 +269,31 @@ print(f"17. {test_string_001}")
 print(f"18. {test_string_001.upper()}")
 #Lower cases all characters in a string
 print(f"19. {test_string_001.lower()}")
-#Capitalises first letters in a string
+#Capitalises the first letters of every segment in a string
 var_010 = "THe boy ate a saNdwich"
 print(f"20. {string.capwords(var_010)}")
+#Captilises only the first letter of a string
+var_011 = var_010.capitalize()
+print(f"21. {var_011}")
+#Replaces strings
+var_011 = var_011.replace("sandwich", "pizza")
+print(f"22. {var_011}")
 #factorial
-print(f"21. {math.factorial(6)}")
+print(f"23. {math.factorial(6)}")
 #log
-print(f"22. {math.log(10)}")
+print(f"24. {math.log(10)}")
 #pi
-print(f"23. {math.pi}")
+print(f"25. {math.pi}")
 #e
-print(f"24. {math.e}")
+print(f"26. {math.e}")
 #floor
-print(f"25. {math.floor(4.903)}")
+print(f"27. {math.floor(4.903)}")
 #ceil
-print(f"26. {math.ceil(2.354)}")
+print(f"28. {math.ceil(2.354)}")
 #square root
-print(f"27. {math.sqrt(100)}")
+print(f"29. {math.sqrt(100)}")
 #Accesses a function from a package
-create_order(28, 15)
+create_order(30, 15)
 print()
 
 #------------------ Lists ------------------
@@ -356,13 +363,13 @@ print()
 #------------------ JSON ------------------
 print("------------------ JSON ------------------\n")
 #Converts python dictionary to a JSON file
-with open("books.json","w") as json_file:
+with open(rf"{Path(__file__).parent}/books.json","w") as json_file:
    json.dump(books_dict, json_file)
 #Converts python dictionary to a JSON string
 json_str = json.dumps(books_dict, indent=2)
 print(f"1. {type(json_str)}")
 #Converts JSON data to python object
-with open("books.json", "r") as json_file:
+with open(rf"{Path(__file__).parent}/books.json", "r") as json_file:
     books_dict_from_json = json.load(json_file)
 print(f"2. {type (books_dict_from_json)}")
 print(f"3. {books_dict_from_json == books_dict}")
@@ -374,14 +381,19 @@ print(f"4. {type(python_str)}")
 print("------------------ Class ------------------\n")
 #Creates new instance of class Book
 my_book = Book("Place_holder", 10)
+#Prints class attributes
 print(f"1. {my_book.cover}")
 print(f"2. {my_book.material}")
 print(f"3. {my_book.all_books}")
 
 muslim = Book("Sahih Muslim", 4000)
 bukhari = Book("Sahih Bukhari", 4700)
-
 print("4.")
 for book in Book.all_books:
-   print(f"{book.name} - Pages: {book.pages}")
+   #Prints class attributes
    print(f"Material: {book.material}")
+   #Prints instance variables
+   print(f"{book.name} - Pages: {book.pages}")
+#Calling a method
+print("5.")
+bukhari.get_info()

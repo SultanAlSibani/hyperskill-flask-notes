@@ -9,3 +9,6 @@ class Book:
         self.name = name
         self.pages = pages
         Book.all_books.append(self)
+    #Method
+    def get_info(self):
+        print(f"The number of pages of {self.name} is {self.pages}.")
