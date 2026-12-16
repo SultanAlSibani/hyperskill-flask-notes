@@ -14,6 +14,8 @@ import requests
 #Import JSON
 import json
 from modules.books import books_dict
+#Imports class
+from Book import Book
 
 #------------------ Syntax ------------------
 print("------------------ Syntax ------------------\n")
@@ -32,6 +34,7 @@ print("""4.
    shop""")
 #String interpolation
 print(f"5. The boy bought {2} apples")
+print(f"6. The weather was {23.456:.1f} degrees")
 print()
 
 #------------------ Data types ------------------
@@ -366,3 +369,19 @@ print(f"3. {books_dict_from_json == books_dict}")
 #Converts a JSON string to a python object
 python_str = json.loads(json_str)
 print(f"4. {type(python_str)}")
+
+#------------------ Class ------------------
+print("------------------ Class ------------------\n")
+#Creates new instance of class Book
+my_book = Book("Place_holder", 10)
+print(f"1. {my_book.cover}")
+print(f"2. {my_book.material}")
+print(f"3. {my_book.all_books}")
+
+muslim = Book("Sahih Muslim", 4000)
+bukhari = Book("Sahih Bukhari", 4700)
+
+print("4.")
+for book in Book.all_books:
+   print(f"{book.name} - Pages: {book.pages}")
+   print(f"Material: {book.material}")
