@@ -278,22 +278,29 @@ print(f"21. {var_011}")
 #Replaces strings
 var_011 = var_011.replace("sandwich", "pizza")
 print(f"22. {var_011}")
+#Starts with
+long_string = "Abdullah"
+print(f"23. {long_string.startswith("A")}")
+print(f"24. {long_string.startswith("B")}")
+#Ends with
+print(f"25. {long_string.endswith("a")}")
+print(f"26. {long_string.endswith("h")}")
 #factorial
-print(f"23. {math.factorial(6)}")
+print(f"27. {math.factorial(6)}")
 #log
-print(f"24. {math.log(10)}")
+print(f"28. {math.log(10)}")
 #pi
-print(f"25. {math.pi}")
+print(f"29. {math.pi}")
 #e
-print(f"26. {math.e}")
+print(f"30. {math.e}")
 #floor
-print(f"27. {math.floor(4.903)}")
+print(f"31. {math.floor(4.903)}")
 #ceil
-print(f"28. {math.ceil(2.354)}")
+print(f"32. {math.ceil(2.354)}")
 #square root
-print(f"29. {math.sqrt(100)}")
+print(f"33. {math.sqrt(100)}")
 #Accesses a function from a package
-create_order(30, 15)
+create_order(34, 15)
 print()
 
 #------------------ Lists ------------------
@@ -308,35 +315,44 @@ print("3.", list_of_mix)
 #Creates a list of characters from a string
 list_from_string = list("Test")
 print("4.", list_from_string)
-#Creates a list of groups of characters from a string
-list_of_words = "The boy ate a burger"
-print(f"5. {list_of_words.split()}")
+#Splits a string into a list
+words_001 = "The boy ate a burger"
+print(f"5. {words_001.split()}")
+words_002 = "Cat-dog-bat-crow"
+print(f"6. {words_002.split("-")}")
+#Joins strings into a list
+list_of_words = ["Table", "Chair", "Screwdriver", "Wrench", "Hammer"]
+print(f"7. {"-".join(list_of_words)}")
+#Splits lines in a string into a list
+long_text = 'first line\nsecond line\nthird line\nfourth line'
+list_001 = long_text.splitlines()
+print(f"8. {list_001}")
 #Finds the length of a list
-list_001 = [4, 3, "kite", 6, "car"]
-print("6.", len(list_001))
+list_002 = [4, 3, "kite", 6, "car"]
+print("9.", len(list_002))
 #Adds a value to the end of a list
-print("7. Before:", list_001)
-list_001.append(29)
-print("   After :", list_001)
-#Removes first occurrence of a value
-list_002 = [7, 34, 11, 83, 34, 2]
-print("8. Before:", list_002)
-list_002.remove(34)
+print("10. Before:", list_002)
+list_002.append(29)
 print("   After :", list_002)
+#Removes first occurrence of a value
+list_003 = [7, 34, 11, 83, 34, 2]
+print("11. Before:", list_003)
+list_003.remove(34)
+print("   After :", list_003)
 #Accesses item in list
-print("9.", list_002[1])
+print("12.", list_003[1])
 #Accesses characters in a string
 var_003 = "Hello!"
-print("10.", var_003[4])
+print("13.", var_003[4])
 #Changing elements in a list
-list_003 = ["Apple", "Milk", "Orange", "Coffee"]
-print("11. \n   Before:", list_003)
-list_003[2] = "Bread"
-print("   After:", list_003)
+list_004 = ["Apple", "Milk", "Orange", "Coffee"]
+print("14. \n   Before:", list_004)
+list_004[2] = "Bread"
+print("   After:", list_004)
 #Changing character in a string wont work
 animal_001 = "Cat" #animal[1] = "o" doesn't work and throws a TypeError
 #Accesses elements from the end
-print("12.", list_003[-3])
+print("15.", list_003[-3])
 print()
 
 #------------------ HTTP ------------------
@@ -397,3 +413,32 @@ for book in Book.all_books:
 #Calling a method
 print("5.")
 bukhari.get_info()
+
+#------------------ Exception handling ------------------
+print("------------------ Exception handling ------------------\n")
+var_012 = 4
+var_013 = 3
+#Tries the block of code
+try:
+   result_001 = var_012 / 0
+   result_002 = var_013 / 5
+#Specifies the exception that needs to be handled
+except ZeroDivisionError:
+   print("You cannot divide by zero!")
+except TypeError:
+   print("Invalid type")
+#If there are no exceptions caught run this block
+else:
+   print(f"Your result = {result_001}")
+#Finally must run
+finally:
+   print("1. This must be printed")
+
+try:
+   result_001 = var_012 / var_013
+   result_002 = var_013 / 5
+#To catch all possible exceptions
+except Exception:
+   print("There has been an error.")
+else:
+   print(f"2. Your result = {result_001}")
