@@ -9,6 +9,24 @@ msg_6 = " ... lazy"
 msg_7 = " ... very lazy"
 msg_8 = " ... very, very lazy"
 msg_9 = "You are"
+msg_10 = "Are you sure? It is only one digit! (y / n)"
+msg_11 = "Don't be silly! It's just one number! Add to the memory? (y / n)"
+msg_12 = "Last chance! Do you really want to embarrass yourself? (y / n)"
+
+msgs = []
+msgs.append(msg_0)
+msgs.append(msg_1)
+msgs.append(msg_2)
+msgs.append(msg_3)
+msgs.append(msg_4)
+msgs.append(msg_5)
+msgs.append(msg_6)
+msgs.append(msg_7)
+msgs.append(msg_8)
+msgs.append(msg_9)
+msgs.append(msg_10)
+msgs.append(msg_11)
+msgs.append(msg_12)
 
 result = 0
 memory = 0
@@ -29,16 +47,13 @@ def check(x, y, oper):
         new_msg = msg_9 + msg
         print(new_msg)
 
-
-
 def store_check(answer, result):
     global memory
     print(msg_4)
     memory_answer = input()
     if memory_answer == "y":
-        memory += result
+        memory = result
     print(msg_5)
-
 
 while True:
     memory_answer = ""
