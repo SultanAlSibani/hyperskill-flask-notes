@@ -15,7 +15,7 @@ import requests
 import json
 from modules.books import books_dict
 #Imports class
-from Book import Book
+from book import Book
 from pathlib import Path
 
 #------------------ Syntax ------------------
@@ -272,7 +272,7 @@ print(f"19. {test_string_001.lower()}")
 #Capitalises the first letters of every segment in a string
 var_010 = "THe boy ate a saNdwich"
 print(f"20. {string.capwords(var_010)}")
-#Captilises only the first letter of a string
+#Captilises only the first letter of a string and lowers the rest
 var_011 = var_010.capitalize()
 print(f"21. {var_011}")
 #Replaces strings
@@ -320,7 +320,7 @@ words_001 = "The boy ate a burger"
 print(f"5. {words_001.split()}")
 words_002 = "Cat-dog-bat-crow"
 print(f"6. {words_002.split("-")}")
-#Joins strings into a list
+#Joins a list into one string
 list_of_words = ["Table", "Chair", "Screwdriver", "Wrench", "Hammer"]
 print(f"7. {"-".join(list_of_words)}")
 #Splits lines in a string into a list
@@ -379,13 +379,13 @@ print()
 #------------------ JSON ------------------
 print("------------------ JSON ------------------\n")
 #Converts python dictionary to a JSON file
-with open(rf"{Path(__file__).parent}/books.json","w") as json_file:
+with open(Path(__file__).parent/"books.json","w") as json_file:
    json.dump(books_dict, json_file)
 #Converts python dictionary to a JSON string
 json_str = json.dumps(books_dict, indent=2)
 print(f"1. {type(json_str)}")
 #Converts JSON data to python object
-with open(rf"{Path(__file__).parent}/books.json", "r") as json_file:
+with open(Path(__file__).parent/"books.json", "r") as json_file:
     books_dict_from_json = json.load(json_file)
 print(f"2. {type (books_dict_from_json)}")
 print(f"3. {books_dict_from_json == books_dict}")
@@ -406,8 +406,6 @@ muslim = Book("Sahih Muslim", 4000)
 bukhari = Book("Sahih Bukhari", 4700)
 print("4.")
 for book in Book.all_books:
-   #Prints class attributes
-   print(f"Material: {book.material}")
    #Prints instance variables
    print(f"{book.name} - Pages: {book.pages}")
 #Calling a method
@@ -433,7 +431,7 @@ else:
 #Finally must run
 finally:
    print("1. This must be printed")
-
+   
 try:
    result_001 = var_012 / var_013
    result_002 = var_013 / 5
