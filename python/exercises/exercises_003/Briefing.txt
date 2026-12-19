@@ -1,0 +1,144 @@
+Exercise 1: Order Text Cleaner (Difficulty 1)
+
+Scenario: The website sends several order lines as one block of text, plus a customer note typed in a hurry. Before saving, the backend must split and tidy it.
+
+Requirements:
+
+[ ] Put this in a variable: 'DT-01,Dates,3\nHN-02,Honey,2\nFK-03,Frankincense,1'
+[ ] Split it into lines and print how many there are.
+[ ] Split each line on "," and print name xquantity (SKU sku).
+[ ] If a SKU starts with "FK", also print   ^ premium item.
+[ ] Join all the product names with " / " and print them.
+[ ] Take the note "pls deliver after maghrib", capitalize it, and replace "Pls" with "Please". Print it.
+[ ] Print the Dates price (1500 baisa) in OMR with 3 decimals.
+
+Example output:
+
+3 lines
+Dates x3 (SKU DT-01)
+Honey x2 (SKU HN-02)
+Frankincense x1 (SKU FK-03)
+  ^ premium item
+Items: Dates / Honey / Frankincense
+Note: Please deliver after maghrib
+Dates price: 1.500 OMR
+
+Concepts used: splitlines, split(","), list indexing, startswith, join, capitalize, replace, f-string :.3f
+
+Exercise 2: Quantity Reader (Difficulty 2)
+
+Resembles: an input-validation interview question.
+
+Scenario: Form values arrive as text, and users type all kinds of things. Keep asking until you get a valid quantity, and count the attempts.
+
+Requirements:
+
+[ ] Loop forever, asking Quantity: .
+[ ] Use try to convert the text with int(). If it fails, print Not a number (catch it with except Exception).
+[ ] In the else part, check the range with is_valid_quantity from your shop package. If it's invalid, print Quantity must be between 1 and 50. If valid, break.
+[ ] Use finally to count every attempt.
+[ ] After the loop, print Accepted <quantity> after <n> attempts.
+
+Example (typing abc, a blank line, -3, 99, then 3):
+
+Quantity: abc
+Not a number
+Quantity: 
+Not a number
+Quantity: -3
+Quantity must be between 1 and 50
+Quantity: 99
+Quantity must be between 1 and 50
+Quantity: 3
+Accepted 3 after 5 attempts
+
+Concepts used: while, try/except/else/finally, int, break, imports from your package, +=
+
+Exercise 3: Product Class (Difficulty 3)
+
+Scenario: The catalog dictionary is replaced by a Product class so each product carries its own behaviour.
+
+Requirements:
+
+[ ] Create shop/product.py with a Product class. The constructor takes name and price (baisa).
+[ ] Give it a class attribute vat_percent = 5 and a class-level list all_products that every new product is added to.
+[ ] Add a method get_info() that prints name: price in OMR with 3 decimals.
+[ ] Add a method total_for(quantity) that returns the total with VAT, using whole-number math.
+[ ] Create Dates 1500, Honey 2800 and Frankincense 4500. Loop over Product.all_products and call get_info().
+[ ] Rewrite find_price(name) in catalog.py to loop over Product.all_products and return the price, or 0 if there's no match. Your Exercise 5 script must still work unchanged.
+
+Example output:
+
+Dates: 1.500 OMR
+Honey: 2.800 OMR
+Frankincense: 4.500 OMR
+Dates x3 with VAT: 4725
+find_price("Honey"): 2800
+find_price("Saffron"): 0
+
+Concepts used: classes, __init__, self, class attributes, a class-level list, methods, //, f-string :.3f, imports
+
+Exercise 4: Order Model (Difficulty 4)
+
+Resembles: an object-modelling question.
+
+Scenario: Orders become objects too. Each one gets an id automatically, calculates its own total, and can turn itself into a dictionary for JSON.
+
+Requirements:
+
+[ ] Create an Order class. The constructor takes a Product object and a quantity, and sets the status to "pending".
+[ ] Give it a class attribute next_id = 1001. Each new order takes the current value as its order_id, then adds 1 to the class attribute.
+[ ] Give it a class-level list all_orders.
+[ ] Add total() (uses the product's total_for), mark_paid() (changes the status) and to_dict() (the same keys as orders_sample.json: order_id, product (the name), quantity, total, status).
+[ ] Create three orders: Dates x3, Honey x2, Frankincense x1. Mark the Honey order as paid.
+[ ] Print each order, then save {"orders": [...]} next to the script using Path(__file__).parent. Read it back and print whether it matches.
+[ ] Your Exercise 4 report must work on the saved file unchanged.
+
+Example output:
+
+#1001 Dates x3: 4725 OMR (pending)
+#1002 Honey x2: 5880 OMR (paid)
+#1003 Frankincense x1: 4725 OMR (pending)
+Saved 3 orders
+File matches memory: True
+
+Concepts used: classes, class attributes changed through the class name, instance variables, methods returning values and dictionaries, json.dump/json.load, Path(__file__).parent, ==
+
+Exercise 5: Quick-Order CLI, Capstone (Difficulty 5)
+
+Resembles: a take-home "order system" task.
+
+Scenario: A clerk types a whole order on one line, like dates:3, honey:2. Bad parts must be reported without stopping the others. At the end the clerk can mark everything paid.
+
+Requirements:
+
+[ ] Loop, asking Quick order (blank to finish): . Stop when the cleaned input is empty.
+[ ] Split the line on ",", clean each part with strip, and split it on ":".
+[ ] Clean the product name with string.capwords. Find the matching Product by looping over Product.all_products.
+[ ] Use try/except Exception around the part so a bad part (missing colon, text instead of a number) prints Bad entry: <part> and moves to the next part.
+[ ] Unknown product: print Unknown product: <Name>. Invalid quantity: print Invalid quantity: <part>.
+[ ] Valid part: create an Order and print Order #id created: total OMR.
+[ ] After the loop, if there are no orders, print No orders entered.
+[ ] Otherwise ask Pay now? (yes/no): . If the answer, after strip and lower, starts with "y", mark every order paid.
+[ ] Save, read back and compare as in Exercise 4. Print how many are paid and pending, the paid revenue, and whether the file matches.
+
+Example session:
+
+Quick order (blank to finish): dates:3, saffron:1, honey:x, frankincense:2
+Order #1001 created: 4725 OMR
+Unknown product: Saffron
+Bad entry: honey:x
+Order #1002 created: 9450 OMR
+Quick order (blank to finish): 
+Pay now? (yes/no): Yes
+Saved 2 orders (2 paid, 0 pending)
+Revenue (paid): 14175 OMR
+File matches memory: True
+
+Concepts used: while, for, continue, try/except Exception, split, strip, lower, startswith, string.capwords, classes and their registries, json, Path, f-strings
+
+Mini-project idea
+
+You now have enough for a portfolio-ready "Shop Order CLI": your shop package, the Product and Order classes, and the quick-order loop. Put it on GitHub with a short README that shows an example session, a UTF-8 requirements.txt listing what it actually imports, and a sample orders.json.
+
+Gap worth filling: dictionary methods such as .get() and in on a dictionary. Right now every lookup needs a loop with a found flag, and those would shorten them a lot.

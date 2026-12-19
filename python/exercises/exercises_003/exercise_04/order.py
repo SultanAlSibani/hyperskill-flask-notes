@@ -1,4 +1,4 @@
-from exercises.exercises_003.exercise_03.shop.product import total_for
+
 class Order:
     next_id = 1001
     all_orders = []
@@ -7,12 +7,15 @@ class Order:
         self.product = product
         self.quantity = quantity
         self.status = "pending"
-        order_id = self.next_id
+        self.order_id = self.next_id
         self.next_id += 1
+        self.all_orders.append(self)
 
     def total(self):
-        total_for()
+        pass
     def mark_paid(self):
         self.status = "paid"
     def to_dict(self):
         pass
+    def get_info(self):
+        return f"#{self.order_id} {self.product.name} x{self.quantity}: OMR ({self.status})"

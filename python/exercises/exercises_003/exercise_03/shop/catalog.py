@@ -1,4 +1,4 @@
-from shop.product import Product
+from exercises.exercises_003.exercise_03.shop.product import Product
 dates = Product("Dates", 1500)
 honey = Product("Honey", 2800)
 frankincense = Product("Frankincense", 4500)
