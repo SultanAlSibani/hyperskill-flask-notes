@@ -1,6 +1,8 @@
 class Order:
     next_id = 1001
     all_orders = []
+    dict_list = []
+    order_dict = {}
 
     def __init__(self, product, quantity):
         self.product = product
@@ -14,7 +16,9 @@ class Order:
         return self.product.total_for(self.quantity)
     def mark_paid(self):
         self.status = "paid"
+
     def to_dict(self):
-        pass
+        return {"order_id":self.order_id, "product": self.product.name, "quantity": self.quantity, "total": self.total(), "status": self.status}
+
     def get_info(self):
         return f"#{self.order_id} {self.product.name} x{self.quantity}: {self.total()} OMR ({self.status})"
