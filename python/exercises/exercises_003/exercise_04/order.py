@@ -1,8 +1,6 @@
 class Order:
     next_id = 1001
     all_orders = []
-    dict_list = []
-    order_dict = {}
 
     def __init__(self, product, quantity):
         self.product = product
@@ -22,3 +20,5 @@ class Order:
 
     def get_info(self):
         return f"#{self.order_id} {self.product.name} x{self.quantity}: {self.total()} OMR ({self.status})"
+    def get_more_info(self):
+        return f"Order #{self.order_id} created: {self.total()} OMR"
