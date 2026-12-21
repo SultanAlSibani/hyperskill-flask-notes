@@ -6,7 +6,7 @@ list_of_items = []
 #Printing the length of a list
 print(f"{len(list_of_data)} lines")
 
-#Looping over a list to extract and print some data
+#Looping over a list to extract and print data about products
 for data in list_of_data:
     items = data.split(",")
     list_of_items.append(items[1])
