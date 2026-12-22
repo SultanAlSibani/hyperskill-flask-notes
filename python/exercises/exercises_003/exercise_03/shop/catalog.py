@@ -1,16 +1,8 @@
 from exercises.exercises_003.exercise_03.shop.product import Product
-"""
-Initializing three products with names and prices
-"""
-dates = Product("Dates", 1500)
-honey = Product("Honey", 2800)
-frankincense = Product("Frankincense", 4500)
 
 def find_price(name):
-    """
-    Finding the price of a product by it's name and 
-    returning 0 if not found.
-    """
+    #Finding the price of a product by its name and 
+    #returning 0 if not found.
     is_found = False
     for product in Product.all_products:
         if product.name == name:

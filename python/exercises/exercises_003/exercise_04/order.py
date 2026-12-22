@@ -1,3 +1,4 @@
+from exercises.exercises_003.exercise_03.shop.config import CURRENCY
 class Order:
     #Class attributes
     next_id = 1001
@@ -13,7 +14,7 @@ class Order:
         #Incrementing the order id of the next order by 1
         Order.next_id += 1
         #Adding the new order to a list
-        self.all_orders.append(self)
+        Order.all_orders.append(self)
 
     def total(self):
         #Returns the total price of the order
@@ -26,7 +27,7 @@ class Order:
         return {"order_id":self.order_id, "product": self.product.name, "quantity": self.quantity, "total": self.total(), "status": self.status}
     #Returns details of the order in a string
     def get_info(self):
-        return f"#{self.order_id} {self.product.name} x{self.quantity}: {self.total()} OMR ({self.status})"
+        return f"#{self.order_id} {self.product.name} x{self.quantity}: {self.total()} {CURRENCY} ({self.status})"
     #Returns the order id and price of the order in a string
     def get_more_info(self):
-        return f"Order #{self.order_id} created: {self.total()} OMR"
+        return f"Order #{self.order_id} created: {self.total()} {CURRENCY}"

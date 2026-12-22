@@ -11,10 +11,10 @@ class Product:
 
     def get_info(self):
         #Prints the product name and the price
-        print(f"{self.name}: {self.price / 1000:.3f} OMR")
+        return f"{self.name}: {self.price / 1000:.3f} OMR"
         
     def total_for(self, quantity):
         #Returns the total price of the product with VAT
         total = quantity * self.price
-        vat = total * self.vat_percent / 100
-        return int(total + vat)
+        vat = total * self.vat_percent // 100
+        return total + vat
