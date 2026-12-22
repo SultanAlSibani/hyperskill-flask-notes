@@ -28,7 +28,7 @@ orders_dict = {"Orders": orders_list}
 with open(Path(__file__).parent/"orders.json","w") as json_file:
    json.dump(orders_dict, json_file)
 #Notifying if the order is saved onto a file
-print(f"Saved {len(orders_list)} order (s)")
+print(f"Saved {len(orders_list)} orders")
 """
 Reading json file of orders and checking if the file matches 
 the local order dictionary.
