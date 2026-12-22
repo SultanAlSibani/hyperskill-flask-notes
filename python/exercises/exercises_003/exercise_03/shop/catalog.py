@@ -12,5 +12,6 @@ def find_price(name):
         output = 0
     return output
 if __name__ == "__main__":
-    #If run from this file print only this line
+    #Quick self-test when this file is run direclty
+    honey = Product("Honey", 2800)
     print(find_price("Honey"))

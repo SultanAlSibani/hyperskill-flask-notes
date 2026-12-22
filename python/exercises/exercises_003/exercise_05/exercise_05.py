@@ -1,5 +1,5 @@
 #Imports
-from exercises.exercises_003.exercise_03.shop.catalog import Product
+from exercises.exercises_003.exercise_03.shop.product import Product
 from exercises.exercises_003.exercise_04.order import Order
 from exercises.exercises_003.exercise_03.shop.orders.validate import is_valid
 from pathlib import Path
