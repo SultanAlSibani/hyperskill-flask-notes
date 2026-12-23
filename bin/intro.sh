@@ -2,7 +2,7 @@
 #Prints text to console
 echo '1. Hello, world!'
 #Prints several lines
-echo -e '2. Hello, brother!' '\nPay your zakat'
+echo -e '2. Hello, brother!' '\n   Pay your zakat'
 #Makes the file executable
 chmod +x intro.sh
 #Prints the name of the script
@@ -25,3 +25,5 @@ echo "9. Life is a test" > life_file.txt
 command "ERROR!" 2> ./tmp/log.txt
 #Pipe operator: grep looks for all occurrences of "m"
 echo -e "10. Hmm...\nBrr...\nMmm..." | grep "m"
+#User's home directory
+echo $HOME
