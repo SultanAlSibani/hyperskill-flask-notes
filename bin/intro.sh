@@ -27,3 +27,9 @@ command "ERROR!" 2> ./tmp/log.txt
 echo -e "10. Hmm...\nBrr...\nMmm..." | grep "m"
 #User's home directory
 echo $HOME
+#Creating variables
+MY_VARIABLE="some value"
+echo $MY_VARIABLE
+#Unsetting a variable
+unset $MY_VARIABLE
+echo $MY_VARIABLE
