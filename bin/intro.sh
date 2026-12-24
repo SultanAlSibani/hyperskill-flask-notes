@@ -30,6 +30,16 @@ echo $HOME
 #Creating variables
 MY_VARIABLE="some value"
 echo $MY_VARIABLE
+#Export shell variable to environment variable
+export MY_VARIABLE
 #Unsetting a variable
 unset $MY_VARIABLE
 echo $MY_VARIABLE
+#Prints a list of directories
+echo $PATH
+#Adds to path
+PATH=$PATH:/path-to-your-directory
+#Aliases are like shortcuts
+alias rm="rm -i"
+#Unsetting Aliases
+unalias rm

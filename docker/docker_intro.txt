@@ -1,0 +1,30 @@
+Lists available subcommands:
+    "docker"
+Pulls images:
+    "docker pull <image>"
+Lists docker images:
+    "docker images"
+Lists all docker images:
+    "docker images -a"
+Creates a container:
+    "docker container create <image>"
+Creates and runs a container:
+    "docker run <image>"
+Runs a container in the background:
+    "docker run -t -d <image>"
+Lists all containers:
+    "docker container ls -a"
+Starts a container:
+    "docker container start <container_id>"
+Stops a container:
+    "docker container stop <container_id>"
+Removes a containter:
+    "docker container rm <container_id>"
+Builds an image:
+    "docker build ." or "docker build -f /path/to/my/Dockerfile ."
+Sets an image name:
+    "docker build -t <name>:<tag> ."
+Change image name or tag:
+    "docker image tag <image-id> <new-name>:<new-tag>"
+Removes docker image:
+    "docker rmi <image_id>
