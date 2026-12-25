@@ -28,3 +28,9 @@ Change image name or tag:
     "docker image tag <image-id> <new-name>:<new-tag>"
 Removes docker image:
     "docker rmi <image_id>
+
+----DOCKERFILE----
+FROM - Beginning instruction. Without version tag, docker pulls the latest image
+LABEL - Specifies meta data
+CMD - Specifies default commands to run when a container is started
+ENTRYPOINT - Specifies the main executable that runs when a container starts
