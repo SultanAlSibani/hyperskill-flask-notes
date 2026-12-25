@@ -4,5 +4,4 @@ LABEL author=HyperUser
 
 ENTRYPOINT ["echo"]
 
-CMD ["Hello", "Brother."]
-
+CMD ["Hello", "Brother"]
