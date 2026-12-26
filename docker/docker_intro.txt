@@ -11,7 +11,7 @@ Creates a container:
 Creates and runs a container:
     "docker run <image>"
 Runs a container in the background:
-    "docker run -t -d <image>"
+    "docker run -t -d <image_id>"
 Lists all containers:
     "docker container ls -a"
 Starts a container:
@@ -30,8 +30,17 @@ Removes docker image:
     "docker rmi <image_id>
 Removes all docker containers:
     "docker ps -aq | ForEach-Object { docker rm -f $_ }"
+Removes all docker images:
+    "docker rmi -f $(docker images -aq)"
 ----DOCKERFILE----
 FROM - Beginning instruction. Without version tag, docker pulls the latest image
 LABEL - Specifies meta data
 CMD - Specifies default commands to run when a container is started
 ENTRYPOINT - Specifies the main executable that runs when a container starts
+RUN - allows you to execute commands or a set of commands during an image build time. 
+SHELL - tells Docker which shell to use for subsequent shell-form commands
+====RUN====
+#Creates a demo directory in tmp
+RUN mkdir /tmp/demo
+#Updates the package list and installs iputils-ping, which provides the ping command.
+RUN apt-get update -y && apt-get install -y iputils-ping
